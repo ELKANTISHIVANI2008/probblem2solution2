@@ -1081,7 +1081,8 @@ def render_page(title: str, body_html: str, user: sqlite3.Row | None, unread_cou
 # ---------------------------------------------------------------------------
 class Problem2SolutionHandler(BaseHTTPRequestHandler):
     server_version = "Problem2Solution/1.0"
-
+    def do_HEAD(self):
+        self.do_GET()
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write(f"[P2S] {self.address_string()} - {fmt % args}\n")
 
@@ -1886,17 +1887,19 @@ class Problem2SolutionHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Endpoint not found")
 
 
-def main() -> None:
+def main():
     init_db()
-    host = os.environ.get("HOST", "127.0.0.1")
-    port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer((host, port), Problem2SolutionHandler)
-    print(f"Problem2Solution (Single-File Python) running at http://{host}:{port}")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nShutting down Problem2Solution.")
-        server.server_close()
+
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", 8000))
+
+    server = ThreadingHTTPServer(
+        (host, port),
+        Problem2SolutionHandler
+    )
+
+    print(f"Server running on {host}:{port}")
+    server.serve_forever()
 
 
 if __name__ == "__main__":
