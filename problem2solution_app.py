@@ -1887,6 +1887,7 @@ class Problem2SolutionHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Endpoint not found")
 
 
+
 def main():
     init_db()
 
@@ -1898,8 +1899,14 @@ def main():
         Problem2SolutionHandler
     )
 
-    print(f"Server running on {host}:{port}")
-    server.serve_forever()
+    print(f"Problem2Solution running at http://{host}:{port}")
+
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Shutting down Problem2Solution.")
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":
